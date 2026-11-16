@@ -121,8 +121,8 @@ class BanxaApiClient {
   // GET /quotes/{orderType}?…
   getQuote(request: QuoteRequest, orderType?: 'buy' | 'sell'): Promise<Quote>;
 
-  // POST /eligibility (same body as POST /buy + orderTypeId)
-  checkOrderEligibility(request: CreateOrderRequest, orderType?: 'buy' | 'sell'): Promise<OrderEligibilityResponse>;
+  // POST /eligibility (same body as POST /buy + orderTypeId; paymentMethodId is required)
+  checkOrderEligibility(request: OrderEligibilityRequest, orderType?: 'buy' | 'sell'): Promise<OrderEligibilityResponse>;
 
   // POST /buy
   createOrder(request: CreateOrderRequest): Promise<Order>;
@@ -158,6 +158,8 @@ API failures throw `BanxaApiError` with `statusCode`, optional `responseBody`, a
 | `subPartnerId` | No | Channel identifier (exchange, wallet, web, etc.) |
 
 \*Provide `fiatAmount` or `cryptoAmount`. If both are set, Banxa uses `cryptoAmount`.
+
+`OrderEligibilityRequest` (for `checkOrderEligibility`) is `CreateOrderRequest` with `paymentMethodId` **required**. `POST /eligibility` returns `422` without it.
 
 ### `OrderEligibilityResponse` (`POST /eligibility`)
 
@@ -284,6 +286,8 @@ if (mode === 'primer') {
 | Option | Description |
 |--------|-------------|
 | `skipEligibilityCheck` | Skip `POST /eligibility` and assume payment-ready |
+
+Without `request.paymentMethodId`, `runBuyCheckoutFlow` does not call `POST /eligibility` (it requires one) and mounts hosted checkout.
 | `primerCheckoutOptions` | Pass-through for `locale`, `merchantDomain`, `layoutMode`, `checkoutLayout`, `checkoutTemplate`, `loaderDisabled`, `customStyles` on native checkout |
 
 Use the same `redirectUrl` on your checkout page origin so the iframe can detect return navigation when Banxa redirects after KYC or payment.

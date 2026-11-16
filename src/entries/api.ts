@@ -29,6 +29,7 @@ export type {
   OrderType,
   OrderStatus,
   CreateOrderRequest,
+  OrderEligibilityRequest,
   OrderEligibilityResponse,
   CustomerDetails,
   Address,

@@ -129,4 +129,22 @@ describe('runBuyCheckoutFlow', () => {
       'Order has no nativeToken or checkoutUrl',
     );
   });
+
+  it('should skip eligibility and use hosted checkout when paymentMethodId is absent', async () => {
+    const eligibilitySpy = vi.spyOn(client, 'checkOrderEligibility');
+    vi.spyOn(client, 'createOrder').mockResolvedValue({
+      id: 'order-5',
+      nativeToken: 'primer-token-123',
+      checkoutUrl: 'https://checkout.banxa.com/no-method',
+    });
+    const result = await runBuyCheckoutFlow({
+      client,
+      request: { ...request, paymentMethodId: undefined },
+      container,
+    });
+
+    expect(eligibilitySpy).not.toHaveBeenCalled();
+    expect(result.mode).toBe('hosted');
+    expect(result.eligibility.paymentReady).toBe(false);
+  });
 });

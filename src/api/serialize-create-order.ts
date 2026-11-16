@@ -1,4 +1,8 @@
-import type { BanxaOrderTypePath, CreateOrderRequest } from '../types/banxa.js';
+import type {
+  BanxaOrderTypePath,
+  CreateOrderRequest,
+  OrderEligibilityRequest,
+} from '../types/banxa.js';
 
 /**
  * Builds the Banxa v2 POST /buy JSON body (camelCase field names per API spec).
@@ -30,7 +34,7 @@ export function serializeCreateOrderRequest(request: CreateOrderRequest): Record
  * Builds the Banxa v2 POST /eligibility JSON body (buy/sell order fields + orderTypeId).
  */
 export function serializeOrderEligibilityRequest(
-  request: CreateOrderRequest,
+  request: OrderEligibilityRequest,
   orderType: BanxaOrderTypePath = 'buy',
 ): Record<string, unknown> {
   return {

@@ -231,6 +231,7 @@ describe('BanxaApiClient', () => {
           fiatAmount: '50',
           walletAddress: '0x123',
           redirectUrl: 'https://example.com/done',
+          paymentMethodId: 'debit-credit-card',
         },
         'sell',
       );

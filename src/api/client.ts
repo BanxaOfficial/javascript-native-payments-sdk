@@ -15,6 +15,7 @@ import type {
   Quote,
   CreateOrderRequest,
   Order,
+  OrderEligibilityRequest,
   OrderEligibilityResponse,
   CreateKycSessionRequest,
   KycSession,
@@ -157,7 +158,7 @@ export class BanxaApiClient {
   }
 
   async checkOrderEligibility(
-    request: CreateOrderRequest,
+    request: OrderEligibilityRequest,
     orderType: BanxaOrderTypePath = 'buy',
   ): Promise<OrderEligibilityResponse> {
     return this.request<OrderEligibilityResponse>(
