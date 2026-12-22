@@ -32,7 +32,8 @@ export interface BuyCheckoutFlowOptions {
 }
 
 /**
- * Check buy-order eligibility, create the order, and mount the appropriate checkout UI:
+ * Check buy-order eligibility (skipped when `paymentMethodId` is absent: hosted checkout is used),
+ * create the order, and mount the appropriate checkout UI:
  * - `paymentReady` + `nativeToken` → `<banxa-primer-checkout>` (native Primer)
  * - otherwise → `<banxa-hosted-checkout>` iframe with `checkoutUrl`
  */
@@ -43,9 +44,13 @@ export async function runBuyCheckoutFlow(
 
   const { client, request, container } = options;
 
+  const { paymentMethodId } = request;
   const eligibility: OrderEligibilityResponse = options.skipEligibilityCheck
     ? { eligible: true, paymentReady: true }
-    : await client.checkOrderEligibility(request);
+    : paymentMethodId
+      ? await client.checkOrderEligibility({ ...request, paymentMethodId })
+      : // POST /eligibility requires paymentMethodId; without one, native checkout can't run, so use hosted.
+        { eligible: true, paymentReady: false };
 
   const order = await client.createOrder(request);
 

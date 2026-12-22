@@ -165,6 +165,9 @@ export interface CreateOrderRequest {
   email?: string;
 }
 
+/** Request for POST /eligibility: the POST /buy body, but paymentMethodId is required (the API returns 422 without it). */
+export type OrderEligibilityRequest = CreateOrderRequest & { paymentMethodId: string };
+
 /** Response from POST /eligibility (same request body as POST /buy plus orderTypeId). */
 export interface OrderEligibilityResponse {
   eligible: boolean;
